@@ -2,269 +2,562 @@
 <html lang="uz">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hurmatli Direktorimiz uchun maxsus!</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#fff4f7" />
+    <title>Hurmatli Direktorimiz uchun maxsus! 💐</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Mulish:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
+      /* ====== RANGLAR (shu yerdan o'zgartiriladi) ====== */
+      :root {
+        --bg-1: #fff4f7; /* blush oq */
+        --bg-2: #fdeef6; /* yumshoq pushti */
+        --bg-3: #fbf0e9; /* shampan tusi */
+        --ink: #5e2440; /* to'q olxo'ri */
+        --ink-soft: #9d7088;
+        --rose: #e84a7f;
+        --rose-deep: #cf3a6b;
+        --blush: #ffd7e3;
+        --gold: #cba24f; /* shampan oltini */
+        --gold-soft: #e7c98b;
+        --card: #fffafc;
+        --line: rgba(203, 162, 79, 0.3);
+        --shadow: 0 30px 70px -28px rgba(176, 58, 107, 0.45);
+      }
+
       * {
         box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       }
-
+      html,
       body {
-        min-height: 100vh;
-        background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Mulish",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background: linear-gradient(
+          135deg,
+          var(--bg-1),
+          var(--bg-2) 55%,
+          var(--bg-3)
+        );
+        background-attachment: fixed;
         overflow: hidden;
-        position: relative;
+        -webkit-tap-highlight-color: transparent;
       }
 
-      .container {
-        background: rgba(255, 255, 255, 0.95);
-        padding: 40px 30px;
-        border-radius: 20px;
-        box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
-        text-align: center;
-        max-width: 500px;
-        width: 90%;
-        border: 2px solid #ffb6c1;
-        z-index: 10;
-        transition: all 0.3s ease;
+      .stage {
+        position: fixed;
+        inset: 0;
       }
 
-      h2 {
-        color: #db7093;
-        margin-bottom: 10px;
-        font-size: 24px;
-      }
-
-      p {
-        color: #666;
-        margin-bottom: 30px;
-        font-size: 16px;
-        line-height: 1.5;
-      }
-
-      .btn-container {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
+      .screen {
+        position: absolute;
+        inset: 0;
+        display: none;
         align-items: center;
-        min-height: 180px;
         justify-content: center;
+        padding: 24px;
+      }
+      .screen.is-active {
+        display: flex;
       }
 
-      .btn {
-        padding: 12px 35px;
-        font-size: 16px;
-        font-weight: 600;
-        border: none;
-        border-radius: 50px;
-        cursor: pointer;
-        transition:
-          transform 0.2s,
-          background-color 0.3s;
-        width: 250px;
-        outline: none;
+      /* ====== Karta ====== */
+      .card {
+        position: relative;
+        z-index: 5;
+        width: min(540px, 100%);
+        text-align: center;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 40px 34px 38px;
+        box-shadow: var(--shadow);
+        animation: pop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
       }
 
-      /* To'g'ri tugma stili (Nafis pushti) */
-      .btn-next {
-        background: linear-gradient(135deg, #ff69b4, #ffb6c1);
-        color: white;
-        box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+      /* medal */
+      .medallion {
+        width: 106px;
+        height: 106px;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        display: grid;
+        place-items: center;
+        font-size: 2.7rem;
+        background: radial-gradient(circle at 50% 34%, #ffffff, #ffe9f1 72%);
+        box-shadow:
+          0 0 0 2px var(--card),
+          0 0 0 5px var(--gold-soft),
+          0 0 0 6px rgba(255, 255, 255, 0.7),
+          0 18px 38px -14px rgba(203, 162, 79, 0.55);
+        animation: float 4.5s ease-in-out infinite;
       }
-
-      .btn-next:hover {
-        transform: scale(1.05);
-        background: linear-gradient(135deg, #ff1493, #ff69b4);
-      }
-
-      /* Qochadigan tugmalar stili */
-      .btn-run {
-        background-color: #fff;
-        color: #db7093;
-        border: 2px solid #ffb6c1;
-        transition:
-          left 0.1s ease,
-          top 0.1s ease,
-          transform 0.2s;
-      }
-
-      /* Oxirgi sahifa stili */
-      .final-title {
-        font-size: 32px;
-        color: #ff1493;
-        font-weight: bold;
-        margin-bottom: 20px;
-        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-      }
-
-      .emoji {
-        font-size: 50px;
-        margin-bottom: 15px;
-        animation: bounce 2s infinite;
-      }
-
-      @keyframes bounce {
+      @keyframes float {
         0%,
         100% {
           transform: translateY(0);
         }
         50% {
-          transform: translateY(-10px);
+          transform: translateY(-7px);
         }
       }
 
-      /* Dekorativ yurakchalar */
-      .heart {
-        position: absolute;
-        color: #ffb6c1;
-        opacity: 0.6;
-        animation: float 4s infinite linear;
-        pointer-events: none;
+      /* progress nuqtalari */
+      .dots {
+        display: flex;
+        gap: 9px;
+        justify-content: center;
+        margin: 0 0 18px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--blush);
+        box-shadow: inset 0 0 0 1px rgba(203, 162, 79, 0.35);
+      }
+      .dot.is-on {
+        background: linear-gradient(135deg, var(--rose), var(--gold));
+        box-shadow: 0 2px 7px -2px rgba(207, 58, 107, 0.6);
+        transform: scale(1.18);
       }
 
-      @keyframes float {
+      .title {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        line-height: 1.12;
+        margin: 0 0 8px;
+        font-size: clamp(1.9rem, 5.8vw, 2.6rem);
+        color: var(--rose-deep);
+      }
+      .divider {
+        width: 52px;
+        height: 2px;
+        margin: 0 auto 18px;
+        border-radius: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+      }
+
+      .body {
+        margin: 0 auto 26px;
+        max-width: 40ch;
+        font-size: 1.04rem;
+        line-height: 1.6;
+        font-weight: 400;
+        color: var(--ink);
+      }
+
+      /* javob tugmalari */
+      .answers {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 360px;
+        margin: 0 auto;
+      }
+      .answer {
+        font-family: "Mulish", sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        color: var(--ink);
+        background: #fff;
+        border: 1.5px solid var(--line);
+        padding: 15px 20px;
+        border-radius: 16px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px -12px rgba(176, 58, 107, 0.4);
+        transition:
+          transform 0.16s ease,
+          box-shadow 0.16s ease,
+          border-color 0.16s ease,
+          left 0.32s cubic-bezier(0.34, 1.4, 0.5, 1),
+          top 0.32s cubic-bezier(0.34, 1.4, 0.5, 1);
+        text-align: center;
+      }
+      .answer:hover {
+        transform: translateY(-2px);
+        border-color: var(--gold-soft);
+        box-shadow: 0 14px 26px -14px rgba(176, 58, 107, 0.5);
+      }
+      .answer:focus-visible {
+        outline: 3px solid var(--rose);
+        outline-offset: 2px;
+      }
+      .answer.loose {
+        position: fixed;
+        z-index: 50;
+        margin: 0;
+        white-space: nowrap;
+        max-width: 90vw;
+      }
+
+      /* ====== Yakuniy ekran ====== */
+      .final-title {
+        font-family: "Great Vibes", cursive;
+        font-weight: 400;
+        line-height: 1;
+        margin: 4px 0 14px;
+        font-size: clamp(2.8rem, 11vw, 4.6rem);
+        background: linear-gradient(
+          100deg,
+          #c5396a 0%,
+          #e0739b 25%,
+          #cba24f 50%,
+          #e0739b 75%,
+          #c5396a 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        animation: shimmer 4s linear infinite;
+      }
+      @keyframes shimmer {
+        to {
+          background-position: 200% center;
+        }
+      }
+
+      .restart {
+        margin-top: 6px;
+        font-family: "Mulish", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--rose-deep);
+        background: rgba(255, 255, 255, 0.7);
+        border: 1.5px solid var(--gold-soft);
+        padding: 13px 26px;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 10px 22px -12px rgba(176, 58, 107, 0.5);
+        transition: transform 0.15s ease;
+      }
+      .restart:hover {
+        transform: translateY(-2px);
+      }
+      .restart:focus-visible {
+        outline: 3px solid var(--rose);
+        outline-offset: 2px;
+      }
+
+      .final .card {
+        animation:
+          pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both,
+          glow 2.6s ease-in-out infinite alternate 0.6s;
+      }
+      @keyframes glow {
+        from {
+          box-shadow: 0 30px 70px -28px rgba(176, 58, 107, 0.45);
+        }
+        to {
+          box-shadow: 0 30px 84px -22px rgba(203, 162, 79, 0.55);
+        }
+      }
+
+      /* fon barglari */
+      .petals {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+      }
+      .petal {
+        position: absolute;
+        top: -40px;
+        opacity: 0.7;
+        animation: fall linear infinite;
+      }
+      @keyframes fall {
         0% {
-          transform: translateY(100vh) rotate(0deg);
+          transform: translateY(-12vh) translateX(0) rotate(0);
+        }
+        100% {
+          transform: translateY(112vh) translateX(36px) rotate(300deg);
+        }
+      }
+
+      /* konfetti */
+      .confetti-piece {
+        position: fixed;
+        top: -30px;
+        z-index: 60;
+        pointer-events: none;
+        animation: confFall linear forwards;
+      }
+      @keyframes confFall {
+        0% {
+          transform: translateY(-12vh) rotate(0);
           opacity: 1;
         }
         100% {
-          transform: translateY(-10vh) rotate(360deg);
-          opacity: 0;
+          transform: translateY(112vh) rotate(520deg);
+          opacity: 0.9;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+        }
+        .answer {
+          transition:
+            left 0.2s linear,
+            top 0.2s linear;
+        }
+      }
+      @media (max-width: 480px) {
+        .card {
+          padding: 32px 22px 30px;
+          border-radius: 24px;
+        }
+        .answer {
+          font-size: 0.94rem;
+          padding: 13px 16px;
         }
       }
     </style>
   </head>
   <body>
-    <div class="container" id="step1">
-      <div class="emoji">🌸</div>
-      <h2>Hurmatli Direktor!</h2>
-      <p>
-        Bugun kompaniyamiz va jamoamiz rivoji uchun juda muhim qarorlar qabul
-        qiladigan kun. Tayyormisiz?
-      </p>
-      <div class="btn-container">
-        <button class="btn btn-next" onclick="nextStep(1, 2)">
-          Albatta, tayyorman! ✨
-        </button>
-        <button class="btn btn-run">Yo'q, charchadim 😴</button>
-        <button class="btn btn-run">Keyingi hafta ko'ramiz 🗓️</button>
-      </div>
-    </div>
+    <div class="petals" id="petals" aria-hidden="true"></div>
 
-    <div class="container" id="step2" style="display: none">
-      <div class="emoji">👑</div>
-      <h2>Ikkinchi Savol</h2>
-      <p>
-        Sizningcha, bizning jamoamiz xodimlari o'z ishlarini qanday
-        bajarishmoqda?
-      </p>
-      <div class="btn-container">
-        <button class="btn btn-next" onclick="nextStep(2, 3)">
-          A'lo darajada, hammaga rahmat! 🔥
-        </button>
-        <button class="btn btn-run">Yomon, hamma dangasa 😡</button>
-        <button class="btn btn-run">O'rtacha, qoniqarsiz 😐</button>
-      </div>
-    </div>
+    <main class="stage">
+      <!-- 1-savol -->
+      <section class="screen is-active" data-screen>
+        <div class="card">
+          <div class="medallion">🌸</div>
+          <div class="dots">
+            <span class="dot is-on"></span><span class="dot"></span
+            ><span class="dot"></span>
+          </div>
+          <h1 class="title">Hurmatli Direktor!</h1>
+          <div class="divider"></div>
+          <p class="body">
+            Bugun kompaniyamiz va jamoamiz rivoji uchun juda muhim qarorlar
+            qabul qiladigan kun. Tayyormisiz?
+          </p>
+          <div class="answers">
+            <button class="answer" data-go>Albatta, tayyorman! ✨</button>
+            <button class="answer" data-runaway>Yo'q, charchadim 😴</button>
+            <button class="answer" data-runaway>
+              Keyingi hafta ko'ramiz 🗓️
+            </button>
+          </div>
+        </div>
+      </section>
 
-    <div class="container" id="step3" style="display: none">
-      <div class="emoji">💝</div>
-      <h2>Eng Muhim Qaror</h2>
-      <p>
-        Yaxshi natijalar munosabati bilan barcha xodimlarga mukofot puli (bonus)
-        yozish vaqti keldimi?
-      </p>
-      <div class="btn-container">
-        <button class="btn btn-next" onclick="nextStep(3, 4)">
-          Ha, albatta! Hammaga bonus! 💰
-        </button>
-        <button class="btn btn-run">Yo'q, hali erta 🙅‍♀️</button>
-        <button class="btn btn-run">O'ylab ko'rish kerak 🤔</button>
-      </div>
-    </div>
+      <!-- 2-savol -->
+      <section class="screen" data-screen>
+        <div class="card">
+          <div class="medallion">👑</div>
+          <div class="dots">
+            <span class="dot"></span><span class="dot is-on"></span
+            ><span class="dot"></span>
+          </div>
+          <h1 class="title">Ikkinchi Savol</h1>
+          <div class="divider"></div>
+          <p class="body">
+            Sizningcha, bizning jamoamiz xodimlari o'z ishlarini qanday
+            bajarishmoqda?
+          </p>
+          <div class="answers">
+            <button class="answer" data-go>
+              A'lo darajada, hammaga rahmat! 🔥
+            </button>
+            <button class="answer" data-runaway>Yomon, hamma dangasa 😡</button>
+            <button class="answer" data-runaway>O'rtacha, qoniqarsiz 😐</button>
+          </div>
+        </div>
+      </section>
 
-    <div class="container" id="step4" style="display: none">
-      <div class="emoji">🎉💖🌟</div>
-      <div class="final-title">Siz SUPER DIREKTORSIZ!</div>
-      <p>
-        Siz dunyodagi eng mehribon, aqlli va tushunadigan rahbarasiz! Jamoamiz
-        sizni juda yaxshi ko'radi va har doim qo'llab-quvvatlaydi! 💐
-      </p>
-    </div>
+      <!-- 3-savol -->
+      <section class="screen" data-screen>
+        <div class="card">
+          <div class="medallion">💝</div>
+          <div class="dots">
+            <span class="dot"></span><span class="dot"></span
+            ><span class="dot is-on"></span>
+          </div>
+          <h1 class="title">Eng Muhim Qaror</h1>
+          <div class="divider"></div>
+          <p class="body">
+            Yaxshi natijalar munosabati bilan barcha xodimlarga mukofot puli
+            (bonus) yozish vaqti keldimi?
+          </p>
+          <div class="answers">
+            <button class="answer" data-go>
+              Ha, albatta! Hammaga bonus! 💰
+            </button>
+            <button class="answer" data-runaway>Yo'q, hali erta 🙅‍♀️</button>
+            <button class="answer" data-runaway>O'ylab ko'rish kerak 🤔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Yakuniy ekran -->
+      <section class="screen final" data-screen>
+        <div class="card">
+          <div class="medallion">🎉</div>
+          <h1 class="final-title">Siz SUPER Direktorsiz!</h1>
+          <div class="divider"></div>
+          <p class="body">
+            Siz dunyodagi eng mehribon, aqlli va tushunadigan rahbarasiz!
+            Jamoamiz sizni juda yaxshi ko'radi va har doim qo'llab-quvvatlaydi!
+            💐
+          </p>
+          <button class="restart" data-restart>Asosiyga qaytish 🏠</button>
+        </div>
+      </section>
+    </main>
 
     <script>
-      // Sahifadan sahifaga o'tish funksiyasi
-      function nextStep(current, next) {
-        // Qochib ketgan tugmalarni joyiga qaytarish (agar joyi o'zgargan bo'lsa)
-        document.querySelectorAll(".btn-run").forEach((btn) => {
-          btn.style.position = "static";
+      const screens = [...document.querySelectorAll(".screen")];
+      let current = 0;
+      const PAD = 14;
+
+      /* fon barglari */
+      const petalsBox = document.getElementById("petals");
+      const petalChars = ["🌸", "✨", "🌷", "💗", "🌟"];
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent = petalChars[i % petalChars.length];
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.fontSize = 0.85 + Math.random() * 1.05 + "rem";
+        p.style.animationDuration = 8 + Math.random() * 9 + "s";
+        p.style.animationDelay = -Math.random() * 14 + "s";
+        petalsBox.appendChild(p);
+      }
+
+      /* tugmani qochirish */
+      function flee(btn) {
+        const w = btn.offsetWidth,
+          h = btn.offsetHeight;
+        const maxX = Math.max(PAD, window.innerWidth - w - PAD);
+        const maxY = Math.max(PAD, window.innerHeight - h - PAD);
+        btn.style.left = PAD + Math.random() * (maxX - PAD) + "px";
+        btn.style.top = PAD + Math.random() * (maxY - PAD) + "px";
+      }
+
+      /* kulgili javobni "ushlab bo'lmaydigan" qilish */
+      function detach(btn) {
+        if (btn.classList.contains("loose")) return flee(btn);
+        const r = btn.getBoundingClientRect();
+        btn.style.width = r.width + "px";
+        btn.style.left = r.left + "px";
+        btn.style.top = r.top + "px";
+        btn.classList.add("loose");
+        requestAnimationFrame(() => flee(btn));
+      }
+
+      document.querySelectorAll("[data-runaway]").forEach((btn) => {
+        btn.addEventListener("mouseenter", () => detach(btn));
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          detach(btn);
+        });
+        btn.addEventListener(
+          "touchstart",
+          (e) => {
+            e.preventDefault();
+            detach(btn);
+          },
+          { passive: false },
+        );
+      });
+
+      /* sichqoncha yaqinlashganda ham qochsin */
+      document.addEventListener("mousemove", (e) => {
+        screens[current]
+          .querySelectorAll("[data-runaway].loose")
+          .forEach((btn) => {
+            const r = btn.getBoundingClientRect();
+            const cx = r.left + r.width / 2,
+              cy = r.top + r.height / 2;
+            if (Math.hypot(e.clientX - cx, e.clientY - cy) < 85) flee(btn);
+          });
+      });
+
+      /* sahifalar orasida o'tish */
+      function showScreen(i) {
+        screens[current].classList.remove("is-active");
+        current = i;
+        screens[i].classList.add("is-active");
+        if (screens[i].classList.contains("final")) celebrate();
+      }
+
+      document.querySelectorAll("[data-go]").forEach((b) =>
+        b.addEventListener("click", () => {
+          if (current < screens.length - 1) showScreen(current + 1);
+        }),
+      );
+
+      function resetButtons() {
+        document.querySelectorAll("[data-runaway]").forEach((b) => {
+          b.classList.remove("loose");
+          b.style.left = b.style.top = b.style.width = "";
+        });
+      }
+      document
+        .querySelector("[data-restart]")
+        ?.addEventListener("click", () => {
+          resetButtons();
+          showScreen(0);
         });
 
-        // Joriy sahifani yopish va keyingisini ochish
-        document.getElementById("step" + current).style.display = "none";
-        document.getElementById("step" + next).style.display = "block";
-
-        // Agar oxirgi sahifa bo'lsa, fon effektini boshlash
-        if (next === 4) {
-          startHeartEffect();
+      /* yakuniy konfetti */
+      function celebrate() {
+        const chars = ["💖", "✨", "🌸", "🎉", "💐", "👑", "🌟", "💗"];
+        for (let i = 0; i < 64; i++) {
+          const c = document.createElement("div");
+          c.className = "confetti-piece";
+          c.textContent = chars[Math.floor(Math.random() * chars.length)];
+          c.style.left = Math.random() * 100 + "vw";
+          c.style.fontSize = 1 + Math.random() * 1.4 + "rem";
+          c.style.animationDuration = 2.6 + Math.random() * 2.6 + "s";
+          c.style.animationDelay = Math.random() * 0.8 + "s";
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 6200);
         }
       }
 
-      // Tugmalarni qochirish mantiqi
-      const runButtons = document.querySelectorAll(".btn-run");
-
-      runButtons.forEach((button) => {
-        // Sichqoncha ustiga kelganda (Kompyuter uchun)
-        button.addEventListener("mouseover", function () {
-          escapeButton(this);
-        });
-
-        // Bosganda (Telefonlar va sensorli ekranlar uchun)
-        button.addEventListener("click", function (e) {
-          e.preventDefault();
-          escapeButton(this);
-        });
+      window.addEventListener("resize", () => {
+        screens[current]
+          .querySelectorAll("[data-runaway].loose")
+          .forEach((b) => flee(b));
       });
-
-      function escapeButton(btn) {
-        // Ekranning ixtiyoriy koordinatalarini hisoblash
-        // Tugma chetlardan chiqib ketmasligi uchun biroz chegara tashlanadi
-        const padding = 100;
-        const randomX =
-          Math.random() * (window.innerWidth - btn.offsetWidth - padding) +
-          padding / 2;
-        const randomY =
-          Math.random() * (window.innerHeight - btn.offsetHeight - padding) +
-          padding / 2;
-
-        // Tugmani fixed qilib ekranda qochirish
-        btn.style.position = "fixed";
-        btn.style.left = randomX + "px";
-        btn.style.top = randomY + "px";
-      }
-
-      // Fon uchun dekorativ yurakchalar generatori (Oxirgi sahifada ishlaydi)
-      function startHeartEffect() {
-        setInterval(() => {
-          const heart = document.createElement("div");
-          heart.classList.add("heart");
-          heart.innerHTML = "❤️";
-          heart.style.left = Math.random() * 100 + "vw";
-          heart.style.fontSize = Math.random() * 20 + 10 + "px";
-          heart.style.animationDuration = Math.random() * 2 + 3 + "s";
-          document.body.appendChild(heart);
-
-          setTimeout(() => {
-            heart.remove();
-          }, 5000);
-        }, 300);
-      }
     </script>
   </body>
 </html>
