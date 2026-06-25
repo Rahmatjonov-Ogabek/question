@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hurmatli Direktorimiz uchun maxsus!</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+        text-align: center;
+        max-width: 500px;
+        width: 90%;
+        border: 2px solid #ffb6c1;
+        z-index: 10;
+        transition: all 0.3s ease;
+      }
+
+      h2 {
+        color: #db7093;
+        margin-bottom: 10px;
+        font-size: 24px;
+      }
+
+      p {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .btn-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+        min-height: 180px;
+        justify-content: center;
+      }
+
+      .btn {
+        padding: 12px 35px;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          background-color 0.3s;
+        width: 250px;
+        outline: none;
+      }
+
+      /* To'g'ri tugma stili (Nafis pushti) */
+      .btn-next {
+        background: linear-gradient(135deg, #ff69b4, #ffb6c1);
+        color: white;
+        box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+      }
+
+      .btn-next:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #ff1493, #ff69b4);
+      }
+
+      /* Qochadigan tugmalar stili */
+      .btn-run {
+        background-color: #fff;
+        color: #db7093;
+        border: 2px solid #ffb6c1;
+        transition:
+          left 0.1s ease,
+          top 0.1s ease,
+          transform 0.2s;
+      }
+
+      /* Oxirgi sahifa stili */
+      .final-title {
+        font-size: 32px;
+        color: #ff1493;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .emoji {
+        font-size: 50px;
+        margin-bottom: 15px;
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* Dekorativ yurakchalar */
+      .heart {
+        position: absolute;
+        color: #ffb6c1;
+        opacity: 0.6;
+        animation: float 4s infinite linear;
+        pointer-events: none;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="step1">
+      <div class="emoji">🌸</div>
+      <h2>Hurmatli Direktor!</h2>
+      <p>
+        Bugun kompaniyamiz va jamoamiz rivoji uchun juda muhim qarorlar qabul
+        qiladigan kun. Tayyormisiz?
+      </p>
+      <div class="btn-container">
+        <button class="btn btn-next" onclick="nextStep(1, 2)">
+          Albatta, tayyorman! ✨
+        </button>
+        <button class="btn btn-run">Yo'q, charchadim 😴</button>
+        <button class="btn btn-run">Keyingi hafta ko'ramiz 🗓️</button>
+      </div>
+    </div>
+
+    <div class="container" id="step2" style="display: none">
+      <div class="emoji">👑</div>
+      <h2>Ikkinchi Savol</h2>
+      <p>
+        Sizningcha, bizning jamoamiz xodimlari o'z ishlarini qanday
+        bajarishmoqda?
+      </p>
+      <div class="btn-container">
+        <button class="btn btn-next" onclick="nextStep(2, 3)">
+          A'lo darajada, hammaga rahmat! 🔥
+        </button>
+        <button class="btn btn-run">Yomon, hamma dangasa 😡</button>
+        <button class="btn btn-run">O'rtacha, qoniqarsiz 😐</button>
+      </div>
+    </div>
+
+    <div class="container" id="step3" style="display: none">
+      <div class="emoji">💝</div>
+      <h2>Eng Muhim Qaror</h2>
+      <p>
+        Yaxshi natijalar munosabati bilan barcha xodimlarga mukofot puli (bonus)
+        yozish vaqti keldimi?
+      </p>
+      <div class="btn-container">
+        <button class="btn btn-next" onclick="nextStep(3, 4)">
+          Ha, albatta! Hammaga bonus! 💰
+        </button>
+        <button class="btn btn-run">Yo'q, hali erta 🙅‍♀️</button>
+        <button class="btn btn-run">O'ylab ko'rish kerak 🤔</button>
+      </div>
+    </div>
+
+    <div class="container" id="step4" style="display: none">
+      <div class="emoji">🎉💖🌟</div>
+      <div class="final-title">Siz SUPER DIREKTORSIZ!</div>
+      <p>
+        Siz dunyodagi eng mehribon, aqlli va tushunadigan rahbarasiz! Jamoamiz
+        sizni juda yaxshi ko'radi va har doim qo'llab-quvvatlaydi! 💐
+      </p>
+    </div>
+
+    <script>
+      // Sahifadan sahifaga o'tish funksiyasi
+      function nextStep(current, next) {
+        // Qochib ketgan tugmalarni joyiga qaytarish (agar joyi o'zgargan bo'lsa)
+        document.querySelectorAll(".btn-run").forEach((btn) => {
+          btn.style.position = "static";
+        });
+
+        // Joriy sahifani yopish va keyingisini ochish
+        document.getElementById("step" + current).style.display = "none";
+        document.getElementById("step" + next).style.display = "block";
+
+        // Agar oxirgi sahifa bo'lsa, fon effektini boshlash
+        if (next === 4) {
+          startHeartEffect();
+        }
+      }
+
+      // Tugmalarni qochirish mantiqi
+      const runButtons = document.querySelectorAll(".btn-run");
+
+      runButtons.forEach((button) => {
+        // Sichqoncha ustiga kelganda (Kompyuter uchun)
+        button.addEventListener("mouseover", function () {
+          escapeButton(this);
+        });
+
+        // Bosganda (Telefonlar va sensorli ekranlar uchun)
+        button.addEventListener("click", function (e) {
+          e.preventDefault();
+          escapeButton(this);
+        });
+      });
+
+      function escapeButton(btn) {
+        // Ekranning ixtiyoriy koordinatalarini hisoblash
+        // Tugma chetlardan chiqib ketmasligi uchun biroz chegara tashlanadi
+        const padding = 100;
+        const randomX =
+          Math.random() * (window.innerWidth - btn.offsetWidth - padding) +
+          padding / 2;
+        const randomY =
+          Math.random() * (window.innerHeight - btn.offsetHeight - padding) +
+          padding / 2;
+
+        // Tugmani fixed qilib ekranda qochirish
+        btn.style.position = "fixed";
+        btn.style.left = randomX + "px";
+        btn.style.top = randomY + "px";
+      }
+
+      // Fon uchun dekorativ yurakchalar generatori (Oxirgi sahifada ishlaydi)
+      function startHeartEffect() {
+        setInterval(() => {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          heart.innerHTML = "❤️";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = Math.random() * 20 + 10 + "px";
+          heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+          document.body.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, 5000);
+        }, 300);
+      }
+    </script>
+  </body>
+</html>
